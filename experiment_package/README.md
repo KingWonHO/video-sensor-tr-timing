@@ -1,20 +1,20 @@
-# MMEV experiments
+# Experiment guide
 
-Configurable RGB/sensor preparation, separate and shared-encoder training, inference and warning evaluation. The implementation is self-contained; it does not import the original local training package. Original measurements must be obtained from the sources in [`../labels/public_v1/sources.csv`](../labels/public_v1/sources.csv). Author-derived labels are in [`../labels/public_v1/`](../labels/public_v1/).
+Run video–sensor alignment, vent forecasting, stage classification and warning-timing evaluation through `main.py` and YAML configurations.
 
-## Layout
+## Structure
 
 ```text
-main.py                 one experiment entry point
-config/                 paths, models, training, inference, evaluation
-config/models/          encoder inputs and head dependencies
-mmev/                   data, models, losses, training, inference, warnings
-tests/                  temporal, configuration and model contracts
-../labels/public_v1/    event times, clip offsets, splits, decision labels
-../runs/package/        generated local artifacts (excluded from Git)
+main.py                 experiment entry point
+config/                 preparation, training, inference and evaluation settings
+config/models/          encoder inputs and classifier connections
+mmev/                   data, model, training and warning-policy classes
+tests/                  configuration and temporal-behaviour checks
+../labels/public_v1/    event times, clip offsets, splits and decision labels
+../runs/package/        generated experiment outputs
 ```
 
-## Environment
+## Setup
 
 Use Python 3.11 and install PyTorch for the intended CPU/CUDA environment, then:
 
@@ -22,11 +22,11 @@ Use Python 3.11 and install PyTorch for the intended CPU/CUDA environment, then:
 python -m pip install numpy==2.3.5 pandas==2.3.3 pyarrow==25.0.1 PyYAML==6.0.3 Pillow==12.3.0
 ```
 
-`config/environment.yaml` records the tested versions, including PyTorch 2.11.0+cu128 on RTX 5080. Frame extraction requires `ffmpeg` and `ffprobe` on PATH. An Excel reader additionally requires its pandas engine. Run commands below inside `experiment_package/`.
+[`config/environment.yaml`](config/environment.yaml) records the tested environment, including PyTorch 2.11.0+cu128 and RTX 5080. Video extraction uses `ffmpeg` and `ffprobe` on PATH. Run the following commands inside `experiment_package/`.
 
-## Inputs and preparation
+## Prepare inputs
 
-Edit `config/base.yaml` and `prepare_sensors.yaml` for local paths. Native sensor tables need an elapsed-seconds column and the physical source columns listed in YAML. CSV and Parquet are supported directly. A source-specific reader can be injected, e.g. `_target_: pandas.read_excel`, `_partial_: true`, `sheet_name: ...`, with `time_scale`, `time_origin: first`, column mappings and units set explicitly. The package does not download data or infer undocumented source clocks. The supplied sensor mapping targets the reactor's previously imported native schema.
+Access the datasets through [`sources.csv`](../labels/public_v1/sources.csv). Set local paths in `config/base.yaml` and sensor columns, time units and channel reductions in `config/prepare_sensors.yaml`. The supplied mapping uses the reactor native-table schema. CSV/Parquet readers are built in; other readers can be configured through `_target_`, such as `pandas.read_excel` with `_partial_: true` and a sheet name.
 
 ```bash
 python main.py --config config/prepare_sensors.yaml
@@ -34,13 +34,13 @@ python main.py --config config/extract_frames.yaml
 python main.py --config config/prepare.yaml
 ```
 
-Video paths in `clips.csv` are relative to `extract_frames.yaml`'s `source_root`. Decoded frame timestamps are retained, reviewed per-clip offsets are applied, and RGB histories remain inside one clip. The manifest columns are `experiment_id,camera_id,clip_id,frame_id,video_time_s,image_path`. An existing manifest with these columns can replace extraction. Sensor grids have `time_s,samples` and configured physical channels; NaN denotes unavailable channels.
+Preparation applies reviewed clip offsets, builds sensor histories from completed 1 s bins and selects eight RGB frames at 0.25 s spacing within each clip. The default cache uses the released decision times and task masks. Normalization is fitted on training records A/C/D/E.
 
-The default cache builder retains published reactor decision times and task masks. Set `experiment.decision_labels=null` to derive new decision rows from the event table. This creates a new sampling protocol; do not silently substitute it for the published sample selection. Normalization uses A/C/D/E only. For external preparation, set the desired splits, `decision_labels=null`, and `normalizer` to the training cache's `normalizer.json`; supply the corresponding sensor grids and frame manifest.
+An existing frame manifest can be supplied through `experiment.frames`; its columns are `experiment_id,camera_id,clip_id,frame_id,video_time_s,image_path`. Sensor grids contain `time_s,samples` and the configured physical channels, with NaN marking unavailable channels. Video filenames in `clips.csv` are resolved against `source_root`.
 
-The historical pressure origin is the first-60-s median; it is not prospective before 60 s. `experiment.pressure_origin=first_observed` is available as an explicitly different preprocessing choice. Re-decoding/re-encoding images can change pixels: keep original cached inputs when comparing exact archived runs.
+For a new evaluation split, configure its records, sensor grids and frame manifest; set `experiment.decision_labels=null` to derive decisions from the event table, and point `experiment.normalizer` to the training cache's `normalizer.json`. The default pressure reference uses the first 60 s of the record; `experiment.pressure_origin=first_observed` selects the first observed value. Retain the same cached images for exact comparisons of archived runs.
 
-## Training and evaluation
+## Train and evaluate
 
 ```bash
 python main.py --config config/train_matched.yaml
@@ -50,18 +50,16 @@ python main.py --config config/infer_separate.yaml
 python main.py --config config/evaluate_separate.yaml
 ```
 
-Matched training pairs initialization, batches and augmentation across three seeds, checks the unchanged forecast branch, and saves the final epoch. Standalone `train_forecast`, `train_rgb`, `train_sensor`, `train_fusion`, `train_separate` and `train_joint` YAMLs are also supplied. Their runs use different output directories; point inference at the intended checkpoints. B/F are development records; G/H are previously examined follow-up records, not an untouched test.
+Matched training pairs initialization, batches and augmentation across three seeds, checks forecast-branch equality and saves final-epoch checkpoints. Standalone configurations cover forecasting, RGB classification, sensor classification, fusion classification, separate models and joint training. Select the saved checkpoints in the inference YAML.
 
-Inference averages seed probabilities before camera aggregation. Each evaluation system maintains its own warning state. Camera expiry, missing-input gates, fallback, threshold and confirmation holds are configurable. `outcomes.csv` and per-record timelines are written locally, separately from the source package and labels. `infer.yaml` defaults to the joint ensemble; `infer_separate.yaml` evaluates the independent models. Compare the fusion-system rows across these outputs for the matched training comparison.
+Inference averages seed probabilities before camera aggregation. Each monitoring system applies its own threshold, confirmation timers and warning state. Compare fusion-system rows from the joint and separate evaluations using the generated `outcomes.csv` and per-record timelines. A/C/D/E support training, B/F development, and previously examined G/H source-rig follow-up.
 
-## Overrides and extension
+## Customize
 
 ```bash
-python main.py --config config/smoke_train.yaml --set paths.cache=../analysis/harmonized_v3/cache
+python main.py --config config/smoke_train.yaml
 python main.py --config config/train_sensor.yaml --set experiment.device=cpu --set experiment.precision=float32 --dry-run
 python -m unittest discover -s tests -v
 ```
 
-Every experiment class exposes `run()`. YAML `_target_` imports a class/function by its module path; add an implementation and configure it without changing `main.py`. Encoder `inputs` bind batch keys, and head `routes` specify shared or independent features. `include` merges settings, `_replace_: true` replaces a mapping, `${...}` resolves typed references, and repeatable `--set` changes individual values. Outputs require a new or empty directory.
-
-`convert_reference.yaml` imports existing local checkpoints through explicit state-prefix mappings; it is optional and no weights are distributed. Validation covered reference-checkpoint output parity, sensor-window parity and a short real-data training/inference/evaluation run. This release covers the core pipeline and is not a fresh execution of every experiment reported in the paper. Historical auxiliary analyses and results reports are managed separately from this package.
+Each experiment class exposes `run()`. `_target_` selects classes/functions, encoder `inputs` bind batch fields, and head `routes` define feature sharing. Use `include` for configuration inheritance, `_replace_: true` for mapping replacement, `${...}` for references, and repeatable `--set` for overrides. Select a new or empty output directory for each run. `convert_reference.yaml` supports importing local reference checkpoints through explicit parameter mappings.

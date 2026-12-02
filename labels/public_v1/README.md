@@ -1,19 +1,32 @@
-# Derived labels and correspondence metadata
+# Labels for event-timing evaluation
 
-This release contains author-assembled labels and alignment metadata for public source measurements. No new battery experiments were collected. Original recordings and sensor measurements remain at the cited sources; source rights and attribution still apply. No new licence is asserted for third-party material.
+These annotations link RGB clips, sensor timelines and battery-failure events for vent forecasting, stage classification and warning-timing evaluation. They combine source event definitions with reviewed temporal mappings and experiment-level splits.
+
+## Files
 
 | File | Contents |
 |---|---|
-| `sources.csv` | Five source collections or papers with source-access links |
-| `records.csv` | 44 records, source, observation channels and evaluation role |
-| `events.csv` | 65 event references, definitions, source attribution and sensor-clock times |
-| `clips.csv` | 84 clips, source filenames, offsets and usability; 71 usable |
-| `decision_labels.csv` | 71,751 reactor decision labels, identifiers and task masks; no measurements |
+| `sources.csv` | Access links for five public datasets |
+| `records.csv` | 44 records with source, available channels and evaluation role |
+| `events.csv` | 65 event references with definitions, attribution and sensor-clock times |
+| `clips.csv` | 84 clips with filenames, reviewed offsets and usability; 71 usable |
+| `decision_labels.csv` | 71,751 reactor decision labels with identifiers and task masks |
 
-For each clip, `sensor_time = video_time + offset_s`; video time starts at the clip's first decoded presentation timestamp. `source_video` is relative to the original local data root, not a bundled video. `physical_sync_verified=false` distinguishes reviewed association from independent hardware synchronization. Blank uncertainty bounds mean unknown, not zero. `review_budget_s` is a sensitivity range, not a measured confidence interval.
+## Temporal mapping
 
-Stages are 0 before first vent, 1 from vent to the TR reference, and 2 from that reference onward. Reactor TR refers to pressure-defined main gas release, not visible ignition. Other rigs retain their source-specific definitions. A forecast is positive for `0 < vent_time - decision_time <= horizon`; post-vent or unknown targets are -1. The primary horizon is 30 s; 10/60-s labels are also retained. Task masks additionally encode eligibility from the original sample construction and must not be inferred solely from stage boundaries. Sensor-forecast samples do not train the stage head.
+For each clip, `sensor_time = video_time + offset_s`. Video time starts at the first decoded presentation timestamp; `source_video` is relative to the configured data root. `usable` selects eligible clips. `physical_sync_verified` records the status of independent synchronization verification, with current values set to false. Blank uncertainty bounds indicate unspecified uncertainty; `review_budget_s` gives the offset range used for sensitivity analysis.
 
-A/C/D/E are training records and B/F support development. G/H retain `split=test` in the historical decision table for traceability, but `evaluation_role` explicitly marks them as previously examined follow-up records. The external pool is exploratory. Event times include report-derived and reviewed references; the Kwak temperature-rate onset retains its upstream corpus attribution. These are not independent gold annotations or frame-by-frame severity ratings.
+## Learning targets
 
-The files export the existing harmonized record/event tables, reviewed clip mappings and task-v3 sample labels. Event stages and 30-s targets match all 71,751 stored decisions. IDs and masks are preserved. Use [`../../experiment_package/`](../../experiment_package/) for input preparation, training and warning evaluation. Generated measurements, frames, caches, checkpoints and model results are excluded from this label release.
+- **Stage 0:** before the first-vent reference.
+- **Stage 1:** from first vent to the thermal-runaway reference.
+- **Stage 2:** from the thermal-runaway reference onward.
+- **Venting forecast:** positive when `0 < vent_time - decision_time <= horizon`, negative earlier, and -1 for an undefined target. The primary horizon is 30 s; 10 s and 60 s targets are also provided.
+
+The reactor thermal-runaway reference is the pressure-defined start of main gas release. Each external source retains its documented event definition. Task masks specify eligible training targets for each sample; sensor-forecast rows activate the forecast task. Event stages and 30 s targets match all 71,751 stored decisions.
+
+## Evaluation roles
+
+A/C/D/E are training records and B/F support development. G/H provide source-rig follow-up after earlier examination of their results. Their historical `split=test` value is retained for traceability, with the current role recorded in `evaluation_role`. The external records support exploratory comparisons across test conditions.
+
+Event provenance is recorded in `definition` and `source`, including the upstream temperature-rate definition used for Kwak records. Refer to each dataset's source for access, attribution and terms. Use the [experiment guide](../../experiment_package/README.md) to assemble model inputs and evaluate warning timing.

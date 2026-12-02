@@ -1,8 +1,16 @@
-# MMEV code and derived labels
+# Video–sensor TR timing
 
-Public experiment code and author-derived labels for RGB/sensor thermal-runaway warning evaluation using existing public datasets. No original battery measurements were collected for this work.
+Code and annotations for evaluating **when video–sensor monitoring produces warnings relative to battery venting and thermal runaway**.
 
-- [`experiment_package/`](experiment_package/): a single Python entry point, YAML configurations, modular data/model/training/inference/warning implementations and tests. See its README for setup and execution.
-- [`labels/public_v1/`](labels/public_v1/): event references, clip offsets, record roles and 71,751 reactor decision labels, with source links and annotation definitions.
+**Paper:** *An exploratory evaluation of event timing in video–sensor monitoring for lithium-ion battery thermal runaway.*
 
-Raw recordings, sensor measurements, decoded frames, caches, model weights and experiment result files are not included. Obtain original data from the sources listed in the label directory. This repository contains only the code/label release; manuscript and report history is kept separately.
+The study aligns RGB clips with sensor histories, constructs event-based labels, and compares separate and joint model training. Evaluation relates warnings to venting and thermal-runaway references while accounting for observation availability, alignment and temporal confirmation.
+
+| Directory | Purpose |
+|---|---|
+| [`experiment_package/`](experiment_package/) | YAML-configured preprocessing, training, inference and warning evaluation |
+| [`labels/public_v1/`](labels/public_v1/) | Event references, clip offsets, experiment splits and decision labels for model training and evaluation |
+
+The annotations describe 44 records across five public datasets and include 71,751 reactor decision labels. Tasks cover venting within the next 30 s, three-stage classification and event-level warning timing.
+
+Start with the [execution guide](experiment_package/README.md). The [label guide](labels/public_v1/README.md) defines the annotations and their evaluation roles; [source links](labels/public_v1/sources.csv) provide access to the underlying datasets.
