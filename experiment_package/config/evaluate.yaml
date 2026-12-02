@@ -1,0 +1,40 @@
+include: base.yaml
+experiment:
+  _target_: mmev.warning.WarningEvaluationExperiment
+  predictions: ${paths.output}/predictions/predictions.parquet
+  records: ${paths.labels}/records.csv
+  events: ${paths.labels}/events.csv
+  systems:
+    image:
+      _target_: mmev.warning.MonitoringSystem
+      policy: &id001
+        _target_: mmev.warning.WarningPolicy
+        threshold: 0.5
+        forecast_hold_s: 1.0
+        stage_hold_s: 1.0
+        tr_hold_s: 1.0
+        step_s: 0.2
+      aggregator: &id002
+        _target_: mmev.warning.CameraAggregator
+        reduction:
+          _target_: numpy.nanmax
+          _partial_: true
+        max_age_s: 0.25
+      camera_head: rgb_stage
+      stage_caution: false
+    sensor:
+      _target_: mmev.warning.MonitoringSystem
+      policy: *id001
+      aggregator: *id002
+      sensor_head: sensor_stage
+      forecast_head: forecast
+    fusion:
+      _target_: mmev.warning.MonitoringSystem
+      policy: *id001
+      aggregator: *id002
+      camera_head: fusion_stage
+      sensor_head: sensor_stage
+      forecast_head: forecast
+  output: ${paths.output}/warnings
+  step_s: 0.2
+  window_s: 20

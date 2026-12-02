@@ -1,0 +1,45 @@
+experiment_id,dataset,split,evaluation_role,cell,environment,native_rate_hz,duration_s,has_tr,has_T_cell_C,has_T_vent_C,has_V_cell_V,has_dP_kPa
+GARDNER_F5C,gardner2025,external_negative,external exploratory,"pouch (Figure 5c, no video)","vented enclosure, heating stopped on H2; cut at 4069 s (first sensor disconnection)",1,4068,False,True,False,True,True
+GARDNER_F5D,gardner2025,external_negative,external exploratory,"pouch (Figure 5d, no video)","vented enclosure, heating stopped on H2; full record",1,10220,False,True,False,True,True
+GARDNER_S1,gardner2025,external,external exploratory,cylindrical NCA 2170,"vented enclosure, 12.5 W heating",1,6137,True,True,False,True,True
+GARDNER_S2,gardner2025,external,external exploratory,pouch,"vented enclosure, 1C overcharge",1,1549,True,True,False,True,True
+GARDNER_S3,gardner2025,external_negative,external exploratory,"cylindrical, 10% SOC","vented enclosure, heating stopped on H2; cut at 4648 s (first sensor disconnection)",1,4647,False,True,False,True,True
+GARDNER_S4,gardner2025,external_negative,external exploratory,"cylindrical, 50% SOC","vented enclosure, heating stopped on H2; cut at 2640 s (video 2727.8 s, before the enclosure is handled)",1,2640,False,True,False,True,True
+GARDNER_S5,gardner2025,external_negative,external exploratory,"cylindrical, 100% SOC","vented enclosure, heating stopped on H2; cut at 6128 s (video 2612.2 s, before the enclosure is handled)",1,6128,False,True,False,True,True
+GARDNER_S6,gardner2025,external_negative,external exploratory,"pouch, 10% SOC","vented enclosure, heating stopped on H2; cut at 6035 s (first sensor disconnection)",1,6034,False,True,False,True,True
+GARDNER_S7,gardner2025,external_negative,external exploratory,"pouch, 50% SOC","vented enclosure, heating stopped on H2; cut at 3356 s (first sensor disconnection)",1,3355,False,True,False,True,True
+GARDNER_S8,gardner2025,external_negative,external exploratory,"pouch, 100% SOC, 220 W heating","vented enclosure, heating stopped on H2; cut at 2804 s (video 2868 s, before the enclosure is handled)",1,2803,False,True,False,True,True
+GARDNER_S9,gardner2025,external,external exploratory,"prismatic LFP, 100% SOC","vented enclosure, heating stopped on H2",1,5920,False,True,False,True,True
+KWAK_A1,kwak2026,external,external exploratory,"NMC pouch 10 Ah, fresh (SOH 100%)","force test bench, 5.5 degC/min film heating",1,8535,True,True,False,False,False
+KWAK_A2,kwak2026,external,external exploratory,"NMC pouch 10 Ah, fresh (SOH 100%)","force test bench, 5.5 degC/min film heating",1,6503,True,True,False,False,False
+KWAK_B1,kwak2026,external,external exploratory,"NMC 21700 4.9 Ah, fresh (SOH 100%)","airtight 2.8 L canister, 5.5 degC/min film heating",1,2968,True,True,False,False,False
+KWAK_B2,kwak2026,external,external exploratory,"NMC 21700 4.9 Ah, fresh (SOH 100%)","airtight 2.8 L canister, 5.5 degC/min film heating",1,6646,True,True,False,False,False
+KWAK_C1,kwak2026,external,external exploratory,"NMC 21700 4.9 Ah, aged (SOH 86%)","airtight 2.8 L canister, 5.5 degC/min film heating",1,2637,True,True,False,False,True
+KWAK_C2,kwak2026,external,external exploratory,"NMC 21700 4.9 Ah, aged (SOH 86%)","airtight 2.8 L canister, 5.5 degC/min film heating",1,5373,True,True,False,False,True
+KWAK_D1,kwak2026,external,external exploratory,"NMC pouch 10 Ah, aged (SOH 86%)","force test bench, 5.5 degC/min film heating",1,7730,True,True,False,False,False
+KWAK_M1,kwak2026,external,external exploratory,"4-cell NMC pouch module, fresh (SOH 100%)","force test bench, 5.5 degC/min film heating",1,4967,True,True,False,False,False
+KWAK_M2,kwak2026,external,external exploratory,"4-cell NMC pouch module, aged (SOH 76%)","force test bench, 5.5 degC/min film heating",1,4719,True,True,False,False,False
+KWON_AIR,kwon2023,external,external exploratory,21700 module,"closed box with window, air",5,4194,True,True,True,False,False
+KWON_OIL,kwon2023,external,external exploratory,21700 module,"closed box with window, insulating oil immersion",5,4453,True,True,True,False,False
+MBAD_CC_1C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),room temperature; constant-current cycling 1C,7.326,10760,False,True,False,True,False
+MBAD_CC_1P5C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),room temperature; constant-current cycling 1.5C,7.435,9743,False,True,False,True,False
+MBAD_CC_2C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),room temperature; constant-current cycling 2C,7.353,9030,False,True,False,True,False
+MBAD_CC_2P5C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),room temperature; constant-current cycling 2.5C,7.407,8755,False,True,False,True,False
+MBAD_CC_3C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),room temperature; constant-current cycling 3C,7.299,8104,False,True,False,True,False
+MBAD_CC_3P5C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),room temperature; constant-current cycling 3.5C,7.353,8202,False,True,False,True,False
+MBAD_HPPC_1C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),"room temperature; HPPC 1C, ends over-discharged (1.75 V)",7.38,11815,False,True,False,True,False
+MBAD_HPPC_2C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),"room temperature; HPPC 2C, ends over-discharged (1.03 V)",7.326,9801,False,True,False,True,False
+MBAD_HPPC_3C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),"room temperature; HPPC 3C, ends over-discharged (0.45 V)",7.326,12963,False,True,False,True,False
+MBAD_HPPC_4C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),"room temperature; HPPC 4C, 1.1-1.2 V on every 160 A pulse",4.386,77839,False,True,False,True,False
+MBAD_LONDON,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),room temperature; London bus drive profile,7.407,65352,False,True,False,True,False
+MBAD_OVERHEATING_2C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),"room temperature; 2C cycling, hot-air (hair dryer) heating to 48.5 degC",3.509,8844,False,True,False,True,False
+MBAD_PARIS,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),room temperature; Paris bus drive profile,7.326,72100,False,True,False,True,False
+MBAD_TAPE_2C,mbad2026,external_negative,external exploratory,pouch 40 Ah (MGL GL40),"room temperature; 2C cycling, Kapton-taped cell locally heated by a hair dryer to 52.7 degC",3.472,9933,False,True,False,True,False
+TS0330A,mmev,train,training,BAK 21700 (N21700CG-50),"sealed reactor, external heater",100,1309,True,True,True,True,True
+TS0330B,mmev,val,development,BAK 21700 (N21700CG-50),"sealed reactor, external heater",100,1300,True,True,True,True,True
+TS0330C,mmev,train,training,BAK 21700 (N21700CG-50),"sealed reactor, external heater",100,1250,True,True,True,True,True
+TS0330D,mmev,train,training,BAK 21700 (N21700CG-50),"sealed reactor, external heater",100,1163,True,True,True,True,True
+TS0330E,mmev,train,training,BAK 21700 (N21700CG-50),"sealed reactor, external heater",100,1330,True,True,True,True,True
+TS0330F,mmev,val,development,BAK 21700 (N21700CG-50),"sealed reactor, external heater",100,1191,True,True,True,True,True
+TS0330G,mmev,followup,source-rig follow-up; previously examined,BAK 21700 (N21700CG-50),"sealed reactor, external heater",100,1168,True,True,True,True,True
+TS0330H,mmev,followup,source-rig follow-up; previously examined,BAK 21700 (N21700CG-50),"sealed reactor, external heater",100,1000,True,True,True,True,True

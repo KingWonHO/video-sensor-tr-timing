@@ -1,0 +1,91 @@
+architectures:
+  separate:
+    _target_: mmev.models.FeatureGraph
+    encoders:
+      long: &id001
+        _target_: mmev.models.SensorEncoder
+        channels: 8
+        widths:
+        - 32
+        - 64
+        - 64
+        - 128
+        - 128
+        kernels:
+        - 5
+        - 5
+        - 5
+        - 3
+        - 3
+        strides:
+        - 1
+        - 2
+        - 2
+        - 2
+        - 1
+        features: 128
+      rgb_stage: &id002
+        _target_: mmev.models.RGBEncoder
+        widths:
+        - 32
+        - 64
+        - 96
+        - 128
+        stem: 24
+        features: 128
+      sensor_stage: *id001
+      rgb_fusion: *id002
+      sensor_fusion: *id001
+    heads:
+      forecast:
+        _target_: mmev.models.ClassificationHead
+        inputs: 128
+        outputs: 1
+        hidden: null
+        dropout: 0.2
+      rgb_stage:
+        _target_: mmev.models.ClassificationHead
+        inputs: 128
+        outputs: 3
+        hidden: null
+        dropout: 0.2
+      sensor_stage:
+        _target_: mmev.models.ClassificationHead
+        inputs: 128
+        outputs: 3
+        hidden: null
+        dropout: 0.2
+      fusion_stage:
+        _target_: mmev.models.ClassificationHead
+        inputs: 256
+        outputs: 3
+        hidden: 128
+        dropout: 0.2
+    inputs:
+      long:
+      - long
+      - long_mask
+      rgb_stage:
+      - rgb
+      - rgb_mask
+      sensor_stage:
+      - short
+      - short_mask
+      rgb_fusion:
+      - rgb
+      - rgb_mask
+      sensor_fusion:
+      - short
+      - short_mask
+    routes:
+      forecast:
+      - long
+      rgb_stage:
+      - rgb_stage
+      sensor_stage:
+      - sensor_stage
+      fusion_stage:
+      - rgb_fusion
+      - sensor_fusion
+    scalar_heads:
+    - forecast

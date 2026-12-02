@@ -1,0 +1,4 @@
+include: evaluate.yaml
+experiment:
+  predictions: ${paths.output}/predictions_separate/predictions.parquet
+  output: ${paths.output}/evaluation_separate

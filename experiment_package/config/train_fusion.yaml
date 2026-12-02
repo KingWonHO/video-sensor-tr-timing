@@ -1,0 +1,97 @@
+include: train_matched.yaml
+experiment:
+  output: ${paths.output}/fusion_training
+  models:
+    _replace_: true
+    fusion:
+      _target_: mmev.models.FeatureGraph
+      encoders:
+        rgb_fusion:
+          _target_: mmev.models.RGBEncoder
+          widths:
+          - 32
+          - 64
+          - 96
+          - 128
+          stem: 24
+          features: 128
+        sensor_fusion:
+          _target_: mmev.models.SensorEncoder
+          channels: 8
+          widths:
+          - 32
+          - 64
+          - 64
+          - 128
+          - 128
+          kernels:
+          - 5
+          - 5
+          - 5
+          - 3
+          - 3
+          strides:
+          - 1
+          - 2
+          - 2
+          - 2
+          - 1
+          features: 128
+      heads:
+        fusion_stage:
+          _target_: mmev.models.ClassificationHead
+          inputs: 256
+          outputs: 3
+          hidden: 128
+          dropout: 0.2
+      inputs:
+        rgb_fusion:
+        - rgb
+        - rgb_mask
+        sensor_fusion:
+        - short
+        - short_mask
+      routes:
+        fusion_stage:
+        - rgb_fusion
+        - sensor_fusion
+      scalar_heads: []
+  streams:
+    _replace_: true
+    stage:
+      dataset:
+        _target_: mmev.data.CachedDataset
+        cache: ${paths.cache}
+        table: paired
+        split: train
+        channels:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        rgb: true
+      losses:
+        fusion_stage:
+          _target_: mmev.losses.StageLoss
+          classes: 3
+      transform:
+        _target_: mmev.transforms.Compose
+        transforms:
+        - _target_: mmev.transforms.RGBAugmentation
+          max_shift: 8
+        - _target_: mmev.transforms.ChannelDropout
+          probability: 0.5
+          groups:
+          - - 1
+            - 5
+          - - 2
+            - 6
+            - 3
+            - 7
+  primary_stream: stage
+  initialization: []
+  equality_controls: []

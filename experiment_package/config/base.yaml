@@ -1,0 +1,23 @@
+paths:
+  workspace: ${config_dir}/../..
+  package: ${config_dir}/..
+  labels: ${paths.workspace}/labels/public_v1
+  cache: ${paths.output}/cache
+  output: ${paths.workspace}/runs/package
+splits:
+  train:
+  - TS0330A
+  - TS0330C
+  - TS0330D
+  - TS0330E
+  val:
+  - TS0330B
+  - TS0330F
+  followup:
+  - TS0330G
+  - TS0330H
+channels:
+- T_cell_C
+- T_vent_C
+- V_cell_V
+- dP_kPa

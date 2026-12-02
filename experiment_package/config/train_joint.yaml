@@ -1,0 +1,8 @@
+include: train_matched.yaml
+experiment:
+  output: ${paths.output}/joint_training
+  models:
+    _replace_: true
+    joint: ${architectures.joint}
+  initialization: []
+  equality_controls: []

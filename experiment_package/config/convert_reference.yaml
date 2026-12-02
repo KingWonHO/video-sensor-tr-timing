@@ -1,0 +1,63 @@
+include:
+- base.yaml
+- models/joint.yaml
+- models/separate.yaml
+experiment:
+  _target_: mmev.inference.CheckpointConversionExperiment
+  _recursive_: false
+  output: ${paths.output}/converted_seed0
+  models:
+    joint:
+      model: ${architectures.joint}
+      mappings:
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/joint/last.pt
+        source: rgb
+        target: encoders.rgb
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/joint/last.pt
+        source: short
+        target: encoders.short
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/joint/last.pt
+        source: long
+        target: encoders.long
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/joint/last.pt
+        source: forecast_head
+        target: heads.forecast
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/joint/last.pt
+        source: rgb_head
+        target: heads.rgb_stage
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/joint/last.pt
+        source: sensor_head
+        target: heads.sensor_stage
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/joint/last.pt
+        source: fusion_head
+        target: heads.fusion_stage
+    separate:
+      model: ${architectures.separate}
+      mappings:
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/M1/last.pt
+        source: enc
+        target: encoders.long
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/M1/last.pt
+        source: out
+        target: heads.forecast
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/M2/last.pt
+        source: enc
+        target: encoders.rgb_stage
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/M2/last.pt
+        source: out
+        target: heads.rgb_stage
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/M3/last.pt
+        source: enc
+        target: encoders.sensor_stage
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/M3/last.pt
+        source: out
+        target: heads.sensor_stage
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/M4/last.pt
+        source: rgb
+        target: encoders.rgb_fusion
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/M4/last.pt
+        source: sensor
+        target: encoders.sensor_fusion
+      - checkpoint: ${paths.workspace}/analysis/next_experiments/matched-training-20261127/seed0/M4/last.pt
+        source: out
+        target: heads.fusion_stage

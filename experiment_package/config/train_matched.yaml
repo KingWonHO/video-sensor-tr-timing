@@ -1,0 +1,141 @@
+include:
+- base.yaml
+- models/joint.yaml
+- models/separate.yaml
+experiment:
+  _target_: mmev.training.TrainingExperiment
+  _recursive_: false
+  output: ${paths.output}/matched_training
+  models:
+    joint: ${architectures.joint}
+    separate: ${architectures.separate}
+  streams:
+    forecast:
+      dataset:
+        _target_: mmev.data.CachedDataset
+        cache: ${paths.cache}
+        table: sensor_forecast
+        split: train
+        channels:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        rgb: false
+      losses:
+        forecast:
+          _target_: mmev.losses.ForecastLoss
+      transform:
+        _target_: mmev.transforms.Compose
+        transforms:
+        - &id001
+          _target_: mmev.transforms.ChannelDropout
+          probability: 0.5
+          groups:
+          - - 1
+            - 5
+          - - 2
+            - 6
+            - 3
+            - 7
+    stage:
+      dataset:
+        _target_: mmev.data.CachedDataset
+        cache: ${paths.cache}
+        table: paired
+        split: train
+        channels:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        rgb: true
+      losses:
+        rgb_stage:
+          _target_: mmev.losses.StageLoss
+          classes: 3
+        sensor_stage:
+          _target_: mmev.losses.StageLoss
+          classes: 3
+        fusion_stage:
+          _target_: mmev.losses.StageLoss
+          classes: 3
+      transform:
+        _target_: mmev.transforms.Compose
+        transforms:
+        - _target_: mmev.transforms.RGBAugmentation
+          max_shift: 8
+        - *id001
+  optimizer:
+    _target_: torch.optim.AdamW
+    lr: 0.001
+    weight_decay: 0.0001
+  scheduler:
+    _target_: torch.optim.lr_scheduler.OneCycleLR
+    max_lr: 0.001
+  seeds:
+  - 0
+  - 1
+  - 2
+  epochs: 6
+  batch_size: 32
+  workers: 0
+  device: cuda
+  precision: bfloat16
+  primary_stream: stage
+  initialization:
+  - source_model: joint
+    source: encoders.long
+    target_model: separate
+    target: encoders.long
+  - source_model: joint
+    source: encoders.rgb
+    target_model: separate
+    target: encoders.rgb_stage
+  - source_model: joint
+    source: encoders.short
+    target_model: separate
+    target: encoders.sensor_stage
+  - source_model: joint
+    source: encoders.rgb
+    target_model: separate
+    target: encoders.rgb_fusion
+  - source_model: joint
+    source: encoders.short
+    target_model: separate
+    target: encoders.sensor_fusion
+  - source_model: joint
+    source: heads.forecast
+    target_model: separate
+    target: heads.forecast
+  - source_model: joint
+    source: heads.rgb_stage
+    target_model: separate
+    target: heads.rgb_stage
+  - source_model: joint
+    source: heads.sensor_stage
+    target_model: separate
+    target: heads.sensor_stage
+  - source_model: joint
+    source: heads.fusion_stage
+    target_model: separate
+    target: heads.fusion_stage
+  equality_controls:
+  - left_model: joint
+    left: encoders.long
+    right_model: separate
+    right: encoders.long
+  - left_model: joint
+    left: heads.forecast
+    right_model: separate
+    right: heads.forecast
+  allowed_train: ${splits.train}
+  hash_inputs: true

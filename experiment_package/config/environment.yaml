@@ -1,0 +1,13 @@
+python: '3.11'
+tested_packages:
+  torch: 2.11.0+cu128
+  numpy: 2.3.5
+  pandas: 2.3.3
+  pyarrow: 25.0.1
+  PyYAML: 6.0.3
+  Pillow: 12.3.0
+  scikit-learn: 1.8.0
+tested_gpu: NVIDIA GeForce RTX 5080
+optional_external_programs:
+- ffmpeg
+- ffprobe

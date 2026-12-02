@@ -1,0 +1,71 @@
+include: train_matched.yaml
+experiment:
+  output: ${paths.output}/rgb_training
+  models:
+    _replace_: true
+    rgb:
+      _target_: mmev.models.FeatureGraph
+      encoders:
+        rgb_stage:
+          _target_: mmev.models.RGBEncoder
+          widths:
+          - 32
+          - 64
+          - 96
+          - 128
+          stem: 24
+          features: 128
+      heads:
+        rgb_stage:
+          _target_: mmev.models.ClassificationHead
+          inputs: 128
+          outputs: 3
+          hidden: null
+          dropout: 0.2
+      inputs:
+        rgb_stage:
+        - rgb
+        - rgb_mask
+      routes:
+        rgb_stage:
+        - rgb_stage
+      scalar_heads: []
+  streams:
+    _replace_: true
+    stage:
+      dataset:
+        _target_: mmev.data.CachedDataset
+        cache: ${paths.cache}
+        table: paired
+        split: train
+        channels:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        rgb: true
+      losses:
+        rgb_stage:
+          _target_: mmev.losses.StageLoss
+          classes: 3
+      transform:
+        _target_: mmev.transforms.Compose
+        transforms:
+        - _target_: mmev.transforms.RGBAugmentation
+          max_shift: 8
+        - _target_: mmev.transforms.ChannelDropout
+          probability: 0.5
+          groups:
+          - - 1
+            - 5
+          - - 2
+            - 6
+            - 3
+            - 7
+  primary_stream: stage
+  initialization: []
+  equality_controls: []

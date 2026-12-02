@@ -1,0 +1,82 @@
+include: base.yaml
+experiment:
+  _target_: mmev.inference.InferenceExperiment
+  _recursive_: false
+  output: ${paths.output}/predictions
+  checkpoints:
+  - ${paths.output}/matched_training/seed0/joint.pt
+  - ${paths.output}/matched_training/seed1/joint.pt
+  - ${paths.output}/matched_training/seed2/joint.pt
+  streams:
+    sensor:
+      dataset:
+        _target_: mmev.data.CachedDataset
+        cache: ${paths.cache}
+        table: sensor_all
+        split: val
+        channels:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        rgb: false
+      heads:
+      - forecast
+      - sensor_stage
+      validity:
+        forecast:
+          _target_: mmev.data.InputValidity
+          requirements:
+          - mask: long_mask
+            values: long
+            flag_start: 4
+            complete: true
+        sensor_stage:
+          _target_: mmev.data.InputValidity
+          requirements:
+          - mask: short_mask
+            values: short
+            flag_start: 4
+            complete: true
+    camera:
+      dataset:
+        _target_: mmev.data.CachedDataset
+        cache: ${paths.cache}
+        table: paired
+        split: val
+        channels:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        rgb: true
+      heads:
+      - rgb_stage
+      - fusion_stage
+      validity:
+        rgb_stage:
+          _target_: mmev.data.InputValidity
+          requirements:
+          - &id001
+            mask: rgb_mask
+            complete: false
+        fusion_stage:
+          _target_: mmev.data.InputValidity
+          requirements:
+          - *id001
+          - mask: short_mask
+            values: short
+            flag_start: 4
+            complete: true
+  batch_size: 32
+  workers: 0
+  device: cuda
+  precision: bfloat16

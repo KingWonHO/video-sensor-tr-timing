@@ -1,0 +1,13 @@
+include: base.yaml
+experiment:
+  _target_: mmev.preparation.VideoExtractionExperiment
+  clips: ${paths.labels}/clips.csv
+  source_root: ${paths.workspace}/..
+  output: ${paths.output}/frames
+  experiments:
+  - TS0330A
+  - TS0330B
+  - TS0330C
+  - TS0330D
+  - TS0330E
+  - TS0330F

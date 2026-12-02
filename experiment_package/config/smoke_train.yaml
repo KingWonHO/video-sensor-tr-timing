@@ -1,0 +1,18 @@
+include: train_matched.yaml
+experiment:
+  output: ${paths.output}/smoke_train
+  seeds:
+  - 0
+  epochs: 1
+  batch_size: 2
+  workers: 0
+  max_steps: 2
+  scheduler: null
+  hash_inputs: false
+  streams:
+    forecast:
+      dataset:
+        max_samples: 8
+    stage:
+      dataset:
+        max_samples: 8

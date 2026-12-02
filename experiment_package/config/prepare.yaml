@@ -1,0 +1,32 @@
+include: base.yaml
+experiment:
+  _target_: mmev.preparation.CachePreparationExperiment
+  output: ${paths.output}/cache
+  sensor_root: ${paths.output}/sensor
+  events: ${paths.labels}/events.csv
+  records: ${paths.labels}/records.csv
+  clips: ${paths.labels}/clips.csv
+  splits:
+    train: ${splits.train}
+    val: ${splits.val}
+  channels: ${channels}
+  frames: ${paths.output}/frames/frames.parquet
+  image_root: ${paths.workspace}
+  frame_processor:
+    _target_: mmev.data.FrameProcessor
+    size: 224
+    boxes:
+    - - 0
+      - 0.94
+      - 0.25
+      - 1
+    - - 0
+      - 0
+      - 0.12
+      - 0.09
+  long_steps: 60
+  short_steps: 30
+  rgb_frames: 8
+  spacing_s: 0.25
+  decision_rate_hz: 5
+  decision_labels: ${paths.labels}/decision_labels.csv

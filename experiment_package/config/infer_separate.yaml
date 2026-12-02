@@ -1,0 +1,7 @@
+include: infer.yaml
+experiment:
+  output: ${paths.output}/predictions_separate
+  checkpoints:
+  - ${paths.output}/matched_training/seed0/separate.pt
+  - ${paths.output}/matched_training/seed1/separate.pt
+  - ${paths.output}/matched_training/seed2/separate.pt

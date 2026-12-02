@@ -1,0 +1,144 @@
+include: base.yaml
+experiment:
+  _target_: mmev.preparation.SensorPreparationExperiment
+  _recursive_: false
+  output: ${paths.output}/sensor
+  channels: ${channels}
+  pressure_origin: first_60s_median
+  sources:
+    TS0330A:
+      path: ${paths.workspace}/sensor/TS0330A/native.parquet
+      time_column: sensor_time_s
+      columns:
+        T_cell_C:
+          names:
+          - T_cell_can_C
+        T_vent_C:
+          names:
+          - T_vent_gas_1_C
+          - T_vent_gas_2_C
+        V_cell_V:
+          names:
+          - V_cell_V
+        dP_kPa:
+          names:
+          - P_reactor_kPa
+    TS0330B:
+      path: ${paths.workspace}/sensor/TS0330B/native.parquet
+      time_column: sensor_time_s
+      columns:
+        T_cell_C:
+          names:
+          - T_cell_can_C
+        T_vent_C:
+          names:
+          - T_vent_gas_1_C
+          - T_vent_gas_2_C
+        V_cell_V:
+          names:
+          - V_cell_V
+        dP_kPa:
+          names:
+          - P_reactor_kPa
+    TS0330C:
+      path: ${paths.workspace}/sensor/TS0330C/native.parquet
+      time_column: sensor_time_s
+      columns:
+        T_cell_C:
+          names:
+          - T_cell_can_C
+        T_vent_C:
+          names:
+          - T_vent_gas_1_C
+          - T_vent_gas_2_C
+        V_cell_V:
+          names:
+          - V_cell_V
+        dP_kPa:
+          names:
+          - P_reactor_kPa
+    TS0330D:
+      path: ${paths.workspace}/sensor/TS0330D/native.parquet
+      time_column: sensor_time_s
+      columns:
+        T_cell_C:
+          names:
+          - T_cell_can_C
+        T_vent_C:
+          names:
+          - T_vent_gas_1_C
+          - T_vent_gas_2_C
+        V_cell_V:
+          names:
+          - V_cell_V
+        dP_kPa:
+          names:
+          - P_reactor_kPa
+    TS0330E:
+      path: ${paths.workspace}/sensor/TS0330E/native.parquet
+      time_column: sensor_time_s
+      columns:
+        T_cell_C:
+          names:
+          - T_cell_can_C
+        T_vent_C:
+          names:
+          - T_vent_gas_1_C
+          - T_vent_gas_2_C
+        V_cell_V:
+          names:
+          - V_cell_V
+        dP_kPa:
+          names:
+          - P_reactor_kPa
+    TS0330F:
+      path: ${paths.workspace}/sensor/TS0330F/native.parquet
+      time_column: sensor_time_s
+      columns:
+        T_cell_C:
+          names:
+          - T_cell_can_C
+        T_vent_C:
+          names:
+          - T_vent_gas_1_C
+          - T_vent_gas_2_C
+        V_cell_V:
+          names:
+          - V_cell_V
+        dP_kPa:
+          names:
+          - P_reactor_kPa
+    TS0330G:
+      path: ${paths.workspace}/sensor/TS0330G/native.parquet
+      time_column: sensor_time_s
+      columns:
+        T_cell_C:
+          names:
+          - T_cell_can_C
+        T_vent_C:
+          names:
+          - T_vent_gas_1_C
+          - T_vent_gas_2_C
+        V_cell_V:
+          names:
+          - V_cell_V
+        dP_kPa:
+          names:
+          - P_reactor_kPa
+    TS0330H:
+      path: ${paths.workspace}/sensor/TS0330H/native.parquet
+      time_column: sensor_time_s
+      columns:
+        T_cell_C:
+          names:
+          - T_cell_can_C
+        T_vent_C:
+          names:
+          - T_vent_gas_1_C
+          - T_vent_gas_2_C
+        V_cell_V:
+          names:
+          - V_cell_V
+        dP_kPa:
+          names:
+          - P_reactor_kPa

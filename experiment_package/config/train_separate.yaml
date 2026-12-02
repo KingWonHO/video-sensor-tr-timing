@@ -1,0 +1,8 @@
+include: train_matched.yaml
+experiment:
+  output: ${paths.output}/separate_training
+  models:
+    _replace_: true
+    separate: ${architectures.separate}
+  initialization: []
+  equality_controls: []
