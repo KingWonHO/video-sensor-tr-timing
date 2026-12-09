@@ -2,7 +2,7 @@
 
 Code and annotations for evaluating **when video–sensor monitoring produces warnings relative to battery venting and thermal runaway**.
 
-**Paper:** *An exploratory evaluation of event timing in video–sensor monitoring for lithium-ion battery thermal runaway.*
+**Paper:** *Cross-rig event-timing evaluation of video–sensor monitoring for lithium-ion battery thermal runaway.*
 
 The study aligns RGB clips with sensor histories, constructs event-based labels, and compares separate and joint model training. Evaluation relates warnings to venting and thermal-runaway references while accounting for observation availability, alignment and temporal confirmation.
 
